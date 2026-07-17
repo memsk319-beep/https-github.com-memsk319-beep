@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>꧁༺ HOANGHAO CRD PANEL ༻꧂</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f0202 0%, #000000 100%);
+            --menu-bg: rgba(18, 18, 24, 0.98);
+            --neon-red: #ff3333;
+            --neon-glow: 0 0 15px rgba(255, 51, 51, 0.7);
+            --text-color: #f1f2f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        .koder-box {
+            background: var(--menu-bg);
+            border: 2px solid var(--neon-red);
+            border-radius: 14px;
+            padding: 22px;
+            width: 320px;
+            box-shadow: var(--neon-glow);
+            transition: all 0.3s ease;
+        }
+
+        .pinned {
+            position: fixed;
+            top: 15px;
+            z-index: 99999;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed rgba(255, 51, 51, 0.3);
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+
+        .title {
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: #fff;
+            text-shadow: 0 0 8px var(--neon-red);
+        }
+
+        #loginPanel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .key-input {
+            width: 100%;
+            background: #151518;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            box-sizing: border-box;
+            text-align: center;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .btn-action {
+            width: 100%;
+            background: linear-gradient(90deg, #ff3333, #bd2121);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        #modPanel {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            color: #ced6e0;
+            font-weight: 600;
+        }
+
+        .switch-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.03);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 20px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #4b5563;
+            transition: .3s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--neon-red); }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        .range-slider {
+            width: 100%;
+            accent-color: var(--neon-red);
+        }
+
+        .file-input {
+            width: 100%;
+            background: #151518;
+            color: #ff5252;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 51, 51, 0.2);
+            box-sizing: border-box;
+        }
+
+        .btn-pin {
+            background: #2f3542;
+            color: #a4b0be;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="koder-box" id="mainPanel">
+        <div class="header">
+            <span class="title">⚡ ℌ𝔒𝔄𝔑𝔊ℌ𝔄𝔒 𝔓𝔄𝔏𝔈𝔏 ⚡</span>
+            <button class="btn-pin" id="pinBtn" onclick="togglePin()">📌 GHIM</button>
+        </div>
+
+        <!-- 1. MÀN HÌNH ĐĂNG NHẬP -->
+        <div id="loginPanel">
+            <label style="color: #ff5252;">🔑 𝘕𝘩𝘢̣̂𝘱 𝘒𝘦𝘺 𝘗𝘢𝘯𝘦𝘭 Đ𝘦̂̉ 𝘔𝘰̛̉ 𝘒𝘩𝘰́𝘢:</label>
+            <input type="text" id="keyInput" class="key-input" placeholder="hoanghaoCrD" autocomplete="off">
+            <button class="btn-action" onclick="checkKey()">ĐĂNG NHẬP</button>
+            <span style="font-size: 11px; color: #555;">Bảo mật bởi: Hoàng Hảo CrD</span>
+        </div>
+
+        <!-- 2. MÀN HÌNH CHỨC NĂNG -->
+        <div id="modPanel">
+            <div class="form-group switch-container">
+                <label style="margin: 0;">☣️ 𝘉𝘢̣̂𝒕/𝘛𝘢̆́𝒕 𝘔𝘰𝘥 𝘏𝘢́c𝘬:</label>
+                <label class="switch">
+                    <input type="checkbox" id="modSwitch">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="form-group" style="background: rgba(255,255,255,0.03); padding: 10px; border-radius: 8px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                    <label style="margin: 0;">🎯 𝘛𝘪̉ 𝘭𝘦̣̂ 𝘏𝘦𝘢𝘥𝘴𝘩𝘰́𝘵:</label>
+                    <span id="hsPercent" style="color: var(--neon-red); font-weight: bold;">90%</span>
+                </div>
+                <input type="range" id="hsRange" class="range-slider" min="0" max="100" value="90" oninput="document.getElementById('hsPercent').innerText = this.value + '%'">
+            </div>
+
+            <div class="form-group">
+                <label>📂 𝘊𝘩𝘰̣𝘯 𝘍𝘪𝘭ε 𝘊𝘰𝘯𝘧𝘪𝘨 (.txt/.lua):</label>
+                <input type="file" id="fileConfig" class="file-input" accept=".txt,.json,.lua" onchange="alert('Đã nạp file thành công!')">
+            </div>
+
+            <button class="btn-action" style="background: linear-gradient(90deg, #ff8c00, #ff3333);" onclick="openFreeFire()">🎮 MỞ FREE FIRE</button>
+        </div>
+    </div>
+
+    <script>
+        const SYSTEM_KEY = "hoanghaoCrD";
+
+        function checkKey() {
+            const userKey = document.getElementById('keyInput').value.trim();
+            if (userKey === SYSTEM_KEY) {
+                document.getElementById('loginPanel').style.display = 'none';
+                document.getElementById('modPanel').style.display = 'block';
+            } else {
+                alert("Sai Key rồi! Hãy nhập lại.");
+            }
+        }
+
+        function togglePin() {
+            const panel = document.getElementById('mainPanel');
+            panel.classList.toggle('pinned');
+            document.getElementById('pinBtn').innerText = panel.classList.contains('pinned') ? "📌 ĐÃ GHIM" : "📌 GHIM";
+        }
+
+        // HÀM SỬA LỖI MỞ GAME KHÔNG BỊ CHUYỂN HƯỚNG SANG GOOGLE PLAY
+        function openFreeFire() {
+            if(!document.getElementById('modSwitch').checked) {
+                alert("Vui lòng BẬT công tắc Mod Hack trước!");
+                return;
+            }
+
+            // Cách 1: Gọi trực tiếp scheme hệ thống của Garena Free Fire
+            window.location.href = "freefire://"; 
+
+            // Cách 2: Chạy cổng Intent đa cấu hình Android sau 100ms phòng khi Cách 1 bị chặn
+            setTimeout(function() {
+                window.location.href = "intent://#Intent;package=com.dts.freefireth;scheme=freefire;end;";
+            }, 100);
+
+            // Cách 3: Lệnh cưỡng chế chạy ứng dụng cục bộ từ trình duyệt
+            setTimeout(function() {
+                window.location.href = "android-app://com.dts.freefireth";
+            }, 300);
+        }
+    </script>
+</body>
+</html>
